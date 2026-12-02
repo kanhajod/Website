@@ -1,180 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stranger Things AI Chat</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Money</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #000;
-}
-
-.app {
-  max-width: 420px;
-  height: 100vh;
-  margin: auto;
-  background: #0b141a;
-  display: flex;
-  flex-direction: column;
-}
-
-/* HEADER */
-.header {
-  background: #7a0000;
-  color: #fff;
-  padding: 12px;
-  text-align: center;
-  font-weight: bold;
-  letter-spacing: 1px;
-  box-shadow: 0 0 15px red;
-}
-
-/* API KEY INPUT */
-.api-box {
-  padding: 8px;
-  background: #111;
-}
-.api-box input {
-  width: 100%;
-  padding: 8px;
-  border-radius: 6px;
-  border: none;
-  outline: none;
-}
-
-/* CHAT */
-.messages {
-  flex: 1;
-  padding: 10px;
-  overflow-y: auto;
-  background: #0b141a;
-}
-
-.msg {
-  max-width: 75%;
-  padding: 8px 10px;
-  margin: 6px 0;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.user {
-  background: #005c4b;
-  color: #fff;
-  margin-left: auto;
-}
-
-.bot {
-  background: #1f2c33;
-  color: #e9edef;
-  box-shadow: 0 0 8px red;
-}
-
-/* INPUT */
-.input {
-  display: flex;
-  padding: 8px;
-  background: #111;
-}
-.input input {
-  flex: 1;
-  border-radius: 20px;
-  border: none;
-  padding: 10px;
-  outline: none;
-}
-.input button {
-  width: 40px;
-  height: 40px;
-  margin-left: 8px;
-  border-radius: 50%;
-  border: none;
-  background: #7a0000;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
+:root{--bg:#f4f2ee;--card:#fbfaf7;--ink:#26231f;--muted:#8a847a;--line:#e6e2da;--sh:0 1px 2px rgba(60,50,30,.05),0 8px 24px rgba(60,50,30,.07);--fd:#5b7cfa;--cash:#34b28a;--sav:#f2a541;--inc:#2f9e6f;--exp:#d9534f;--acc:#26231f;--accink:#fbfaf7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=night]{--bg:#131316;--card:#1c1c21;--ink:#ecebe6;--muted:#8d8c95;--line:#2a2a31;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--fd:#7b95ff;--cash:#47caa0;--sav:#f5b658;--inc:#4fd09b;--exp:#f0716d;--acc:#ecebe6;--accink:#131316}
+[data-theme=sage]{--bg:#eaefe8;--card:#f5f8f3;--ink:#1f2b22;--muted:#6f8073;--line:#d9e2d6;--fd:#4a7c8c;--cash:#5a9a5f;--sav:#c9a14a;--acc:#2f5a3c;--accink:#f5f8f3}
+[data-theme=blush]{--bg:#f6ecec;--card:#fcf6f5;--ink:#34222a;--muted:#9a7f87;--line:#ecdada;--fd:#9a6fd8;--cash:#3fae9a;--sav:#ee8a6a;--acc:#b0456a;--accink:#fcf6f5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;transition:background .5s ease,color .5s ease;min-height:100vh;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.02em}
+.themes{display:flex;gap:8px}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.sw:hover{transform:scale(1.15)}.sw.on{box-shadow:0 0 0 2px var(--ink)}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:20px;margin-bottom:16px;transition:background .5s ease,box-shadow .5s ease}
+.pie{display:flex;flex-direction:column;align-items:center;gap:16px}
+.pie svg{width:210px;height:210px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.08))}
+.total{text-align:center}.total small{color:var(--muted);font-size:13px}.total b{display:block;font-size:34px;letter-spacing:-.03em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.legend b{color:var(--ink);font-weight:600;margin-left:4px}
+h2{font-size:15px;margin:0 0 12px;font-weight:600}
+input{font:inherit;font-size:16px;width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s,background .5s}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent)}
+.row{display:flex;gap:8px;margin-top:8px}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-top:8px;gap:4px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:9px 4px;border-radius:10px;cursor:pointer;transition:all .3s ease}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:13px 18px;border-radius:14px;background:var(--acc);color:var(--accink);cursor:pointer;transition:transform .2s ease,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.96)}.btn.full{width:100%;margin-top:8px}
+.acc{padding:0;overflow:hidden}
+.head{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.head .n{flex:1;min-width:0}.head .n b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head .n small{color:var(--muted);font-size:12px}
+.head .a{font-weight:700;font-size:17px;letter-spacing:-.02em}
+.chev{color:var(--muted);transition:transform .45s cubic-bezier(.3,1,.4,1)}
+.acc.open .chev{transform:rotate(180deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,1,.4,1)}
+.acc.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}.inner{padding:0 20px 20px}
+.tx{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.tx span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.tx small{display:block;color:var(--muted);font-size:11px}
+.tx b.in{color:var(--inc)}.tx b.out{color:var(--exp)}
+.x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:2px 6px}
+.del{background:none;border:0;color:var(--exp);font:inherit;font-size:13px;font-weight:600;margin-top:14px;cursor:pointer;padding:0}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,16,10,.45);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s ease}
+.modal.show{opacity:1}
+.mbox{background:var(--card);border-radius:26px;padding:26px 22px 22px;max-width:320px;width:100%;text-align:center;box-shadow:var(--sh);transform:translateY(16px) scale(.96);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.modal.show .mbox{transform:none}
+.mi{font-size:34px;margin-bottom:6px}.mbox b{font-size:18px}.mbox p{color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-
 <body>
+<main>
+<header><h1>My money</h1><div class="themes" id="themes"></div></header>
 
-<div class="app">
-  <div class="header">STRANGER THINGS AI 👁️</div>
+<section class="card pie">
+  <svg viewBox="0 0 200 200" id="pie"></svg>
+  <div class="total"><small>Total balance</small><b id="total">₹0</b></div>
+  <div class="legend" id="legend"></div>
+</section>
 
-  <div class="api-box">
-    <input id="apiKey" placeholder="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">
-  </div>
+<section class="card">
+  <h2>Bank accounts</h2>
+  <input id="bn" placeholder="Bank name (HDFC, ICICI…)" maxlength="30" autocomplete="off">
+  <div class="row"><input id="ba" type="number" inputmode="decimal" placeholder="Balance"><input id="bm" type="number" inputmode="decimal" placeholder="Minimum balance"></div>
+  <button class="btn full" id="addbank">Add bank</button>
+  <div style="font-size:13px;color:var(--muted);margin-top:14px">Alert when below minimum</div>
+  <div class="seg" id="alertmode"></div>
+</section>
+<div id="banks"></div>
 
-  <div class="messages" id="messages">
-    <div class="msg bot">I’m Eleven… I can hear you.</div>
-  </div>
+<section class="card">
+  <h2>Add FD, cash or savings</h2>
+  <input id="an" placeholder="Account name" maxlength="30" autocomplete="off">
+  <div class="seg" id="atype"></div>
+  <div class="row"><input id="aa" type="number" inputmode="decimal" placeholder="Amount"><button class="btn" id="addacc">Add</button></div>
+</section>
 
-  <div class="input">
-    <input id="input" placeholder="Type a message...">
-    <button onclick="send()">➤</button>
-  </div>
-</div>
+<div id="list"></div>
+</main>
 
 <script>
-async function send() {
-  const apiKey = document.getElementById("apiKey").value.trim();
-  if (!apiKey) {
-    alert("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");
-    return;
-  }
+var TYPES=['FD','Cash','Savings'],PT=['FD','Cash','Savings','Bank'],COL={FD:'var(--fd)',Cash:'var(--cash)',Savings:'var(--sav)',Bank:'#d9628b'};
+var THEMES={paper:'#f4f2ee',night:'#1c1c21',sage:'#5a9a5f',blush:'#b0456a'};
+var S={accounts:[],theme:null},openId=null,newType='FD',cur={FD:0,Cash:0,Savings:0,Bank:0},raf;
+try{var sv=JSON.parse(localStorage.getItem('mymoney')||'null');if(sv&&sv.accounts)S=sv}catch(e){}
+if(!S.theme)S.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'paper';
+function save(){try{localStorage.setItem('mymoney',JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function bal(a){return a.tx.reduce(function(s,t){return s+(t.kind==='in'?t.amt:-t.amt)},a.opening)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 
-  const input = document.getElementById("input");
-  const msg = input.value.trim();
-  if (!msg) return;
+function theme(t){S.theme=t;document.documentElement.setAttribute('data-theme',t);save();
+  $('themes').innerHTML=Object.keys(THEMES).map(function(k){return'<button class="sw'+(k===t?' on':'')+'" style="background:'+THEMES[k]+'" data-t="'+k+'" aria-label="'+k+' theme"></button>'}).join('')}
+$('themes').onclick=function(e){var t=e.target.dataset.t;if(t)theme(t)};
 
-  addMessage(msg, "user");
-  input.value = "";
+function totals(){var o={FD:0,Cash:0,Savings:0,Bank:0};S.accounts.forEach(function(a){o[a.type]+=Math.max(0,bal(a))});return o}
+function arc(a0,a1){var r=90,c=100,p=function(a){return[c+r*Math.sin(a),c-r*Math.cos(a)]},s=p(a0),e=p(a1);
+  return'M'+c+' '+c+' L'+s[0]+' '+s[1]+' A'+r+' '+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+e[0]+' '+e[1]+' Z'}
+function drawPie(v){var sum=v.FD+v.Cash+v.Savings+v.Bank,h='';
+  if(sum<=0){h='<circle cx="100" cy="100" r="90" fill="var(--line)"/>'}
+  else{var a=0;PT.forEach(function(t){var f=v[t]/sum;if(f<=0)return;
+    h+=f>.9999?'<circle cx="100" cy="100" r="90" fill="'+COL[t]+'"/>':'<path d="'+arc(a,a+f*2*Math.PI)+'" fill="'+COL[t]+'" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"/>';a+=f*2*Math.PI})}
+  $('pie').innerHTML=h}
+function animatePie(){var to=totals(),from={FD:cur.FD,Cash:cur.Cash,Savings:cur.Savings,Bank:cur.Bank},t0=performance.now();cancelAnimationFrame(raf);
+  (function f(now){var p=Math.min(1,(now-t0)/600),k=1-Math.pow(1-p,3);
+    PT.forEach(function(t){cur[t]=from[t]+(to[t]-from[t])*k});drawPie(cur);if(p<1)raf=requestAnimationFrame(f)})(t0)}
 
-  addMessage("The Upside Down is listening…", "bot");
+function render(){
+  var all=S.accounts.reduce(function(s,a){return s+bal(a)},0),tt=totals();
+  $('total').textContent=money(all);
+  $('legend').innerHTML=PT.map(function(t){return'<span><i style="background:'+COL[t]+'"></i>'+t+'<b>'+money(tt[t])+'</b></span>'}).join('');
+  animatePie();
+  function card(a){
+    var b=bal(a),low=a.type==='Bank'&&b<a.min;
+    return'<section class="card acc'+(a.id===openId?' open':'')+'" data-id="'+a.id+'">'
+    +'<div class="head" data-act="toggle"><span class="dot" style="background:'+COL[a.type]+'"></span><div class="n"><b>'+esc(a.name)+'</b><small>'+a.type+(a.type==='Bank'?' · min '+money(a.min):'')+'</small></div><span class="a" style="'+(low?'color:var(--exp)':'')+'">'+money(b)+'</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>'
+    +'<div class="body"><div><div class="inner">'
+    +'<div class="seg" data-kind="in"><button class="on" data-act="kind" data-k="in">Income</button><button data-act="kind" data-k="out">Expense</button></div>'
+    +'<div class="row"><input class="tn" placeholder="What for?" maxlength="40"><input class="ta" type="number" inputmode="decimal" placeholder="Amount" style="max-width:130px"></div>'
+    +'<button class="btn full" data-act="addtx">Add entry</button>'
+    +a.tx.slice().reverse().map(function(t){return'<div class="tx"><span>'+esc(t.note||(t.kind==='in'?'Income':'Expense'))+'<small>'+esc(t.date)+'</small></span><b class="'+t.kind+'">'+(t.kind==='in'?'+':'−')+money(t.amt)+'</b><button class="x" data-act="deltx" data-t="'+t.id+'" aria-label="Delete entry">×</button></div>'}).join('')
+    +(a.type==='Bank'?'<button class="del" style="color:var(--ink);margin-right:18px" data-act="setmin">Change minimum</button>':'')+'<button class="del" data-act="delacc">Delete account</button>'
+    +'</div></div></div></section>'}
+  var bk=S.accounts.filter(function(a){return a.type==='Bank'}),ot=S.accounts.filter(function(a){return a.type!=='Bank'});
+  $('banks').innerHTML=bk.length?bk.map(card).join(''):'<div class="empty">No banks yet. Add HDFC, ICICI or any bank above.</div>';
+  $('list').innerHTML=ot.map(card).join('')}
 
-  try {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + apiKey
-      },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        messages: [
-          {
-            role: "system",
-            content:
-              "You are Eleven from Stranger Things. Speak softly, emotionally, sometimes broken sentences. Dark but kind."
-          },
-          { role: "user", content: msg }
-        ]
-      })
-    });
+$('atype').innerHTML=TYPES.map(function(t){return'<button data-t="'+t+'" class="'+(t===newType?'on':'')+'">'+t+'</button>'}).join('');
+$('atype').onclick=function(e){var t=e.target.dataset.t;if(!t)return;newType=t;[].forEach.call($('atype').children,function(b){b.classList.toggle('on',b.dataset.t===t)})};
+$('addacc').onclick=function(){var n=$('an').value.trim(),v=parseFloat($('aa').value)||0;
+  if(!n){$('an').focus();return}
+  var a={id:uid(),name:n,type:newType,opening:v,tx:[]};S.accounts.push(a);openId=null;save();$('an').value='';$('aa').value='';render()};
 
-    const data = await res.json();
-    document.querySelector(".bot:last-child").remove();
-    addMessage(data.choices[0].message.content, "bot");
+$('list').onclick=$('banks').onclick=function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var card=el.closest('.acc'),id=card.dataset.id,a=S.accounts.filter(function(x){return x.id===id})[0],act=el.dataset.act;
+  if(act==='toggle'){var was=card.classList.contains('open');[].forEach.call(document.querySelectorAll('.acc.open'),function(c){c.classList.remove('open')});if(!was)card.classList.add('open');openId=was?null:id}
+  else if(act==='kind'){var seg=el.parentNode;seg.dataset.kind=el.dataset.k;[].forEach.call(seg.children,function(b){b.classList.toggle('on',b===el)})}
+  else if(act==='addtx'){var amt=parseFloat(card.querySelector('.ta').value);if(!amt||amt<=0){card.querySelector('.ta').focus();return}
+    a.tx.push({id:uid(),kind:card.querySelector('.seg').dataset.kind,note:card.querySelector('.tn').value.trim(),amt:amt,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})});openId=id;save();render();var lt=a.tx[a.tx.length-1];if(a.type==='Bank'&&lt.kind==='out')check(a)}
+  else if(act==='deltx'){a.tx=a.tx.filter(function(t){return t.id!==el.dataset.t});openId=id;save();render()}
+  else if(act==='setmin'){var m=parseFloat(prompt('Minimum balance',a.min));if(!isNaN(m)){a.min=m;save();render();check(a)}}
+  else if(act==='delacc'){if(confirm('Delete this account?')){S.accounts=S.accounts.filter(function(x){return x.id!==id});openId=null;save();render()}}
+};
 
-  } catch (e) {
-    document.querySelector(".bot:last-child").remove();
-    addMessage("Something is wrong… it feels cold.", "bot");
-  }
-}
-
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "msg " + type;
-  div.innerText = text;
-  document.getElementById("messages").appendChild(div);
-  document.getElementById("messages").scrollTop =
-    document.getElementById("messages").scrollHeight;
-}
+function beep(){try{var C=new(window.AudioContext||window.webkitAudioContext)();[0,.28].forEach(function(d){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+d;o.type='sine';o.frequency.value=880;o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.24)})}catch(e){}}
+function popup(msg){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="mbox"><div class="mi">⚠️</div><b>Low balance</b><p>'+msg+'</p><button class="btn full">OK</button></div>';m.querySelector('button').onclick=function(){m.classList.remove('show');setTimeout(function(){m.remove()},350)};document.body.appendChild(m);requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('show')})})}
+function check(a){var b=bal(a);if(a.type!=='Bank'||isNaN(a.min)||b>=a.min)return;var msg=esc(a.name)+' balance is '+money(b)+', below your minimum of '+money(a.min)+'.';if(S.alert!=='sound')popup(msg);if(S.alert!=='popup')beep()}
+function drawAlert(){var o={popup:'Popup',sound:'Sound',both:'Both'};$('alertmode').innerHTML=Object.keys(o).map(function(k){return'<button data-m="'+k+'" class="'+(S.alert===k?'on':'')+'">'+o[k]+'</button>'}).join('')}
+$('alertmode').onclick=function(e){var m=e.target.dataset.m;if(!m)return;S.alert=m;save();drawAlert();if(m!=='popup')beep()};
+$('addbank').onclick=function(){var n=$('bn').value.trim(),v=parseFloat($('ba').value)||0,m=parseFloat($('bm').value)||0;if(!n){$('bn').focus();return}var a={id:uid(),name:n,type:'Bank',opening:v,min:m,tx:[]};S.accounts.push(a);openId=null;save();$('bn').value=$('ba').value=$('bm').value='';render();check(a)};
+S.alert=S.alert||'both';drawAlert();theme(S.theme);render();
 </script>
-
 </body>
 </html>
